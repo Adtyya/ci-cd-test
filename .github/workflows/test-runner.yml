@@ -1,0 +1,41 @@
+
+name: Test Local Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, Windows, X64, local-test]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Windows Environment
+        shell: powershell
+        run: |
+          Write-Host "=== WINDOWS INFORMATION ==="
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion
+
+      - name: Check Node.js
+        shell: powershell
+        run: |
+          node --version
+          npm --version
+          where.exe node
+
+      - name: Check PM2
+        shell: powershell
+        run: |
+          pm2 --version
+          where.exe pm2
+
+      - name: Check Workspace
+        shell: powershell
+        run: |
+          Write-Host "Workspace: $env:GITHUB_WORKSPACE"
+          Write-Host "Repository: $env:GITHUB_REPOSITORY"
+
+          Get-ChildItem $env:GITHUB_WORKSPACE |
+            Select-Object Name
